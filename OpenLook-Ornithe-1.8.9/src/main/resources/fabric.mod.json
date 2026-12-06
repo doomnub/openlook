@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "openlook",
+  "version": "${version}",
+  "name": "OpenLook",
+  "description": "Client-side freelook for Minecraft 1.8.9 on Ornithe, with OneConfig settings.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.jade.openlook.client.FreeLookMod"
+    ],
+    "oneconfig:config": [
+      "dev.jade.openlook.client.OpenLookConfigEntrypoint"
+    ]
+  },
+  "mixins": [
+    "openlook.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "1.8.9"
+  },
+  "suggests": {
+    "oneconfig": "*"
+  }
+}

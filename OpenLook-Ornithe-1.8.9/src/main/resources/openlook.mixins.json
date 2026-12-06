@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.jade.openlook.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "GameRendererMixin",
+    "EntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

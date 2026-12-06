@@ -1,0 +1,64 @@
+plugins {
+    id 'maven-publish'
+    id 'fabric-loom' version '1.18-SNAPSHOT'
+    id 'ploceus' version '1.18-SNAPSHOT'
+}
+
+base {
+    archivesName = project.archives_base_name
+}
+
+group = project.maven_group
+version = "${project.version}+mc${project.minecraft_version}"
+
+repositories {
+    // Loom and Ploceus provide the Minecraft and Ornithe repositories.
+    maven {
+        name = 'Polyfrost Releases'
+        url = 'https://repo.polyfrost.org/releases'
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // OneClient provides OneConfig at runtime. These are compile/runtime classpath
+    // dependencies only; they are not shaded into OpenLook's output JAR.
+    modImplementation "org.polyfrost.oneconfig:1.8.9-ornithe:${project.oneconfig_version}"
+    ["commands", "config", "config-impl", "events", "hud", "internal", "notifications", "ui", "utils"].each { module ->
+        implementation "org.polyfrost.oneconfig:${module}:${project.oneconfig_version}"
+    }
+
+    exceptions ploceus.raven(project.raven_build)
+    signatures ploceus.sparrow(project.sparrow_build)
+    nests ploceus.nests(project.nests_build)
+    mappings ploceus.featherMappings(project.feather_build)
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+    withSourcesJar()
+}
+
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+}
